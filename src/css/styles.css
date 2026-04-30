@@ -5,14 +5,57 @@
   |============================
 */
 /* Common styles */
-@import url('./reset.css');
+/* @import url('./reset.css');
 @import url('./base.css');
 @import url('./container.css');
 @import url('./animations.css');
 
 /* Sections style */
-@import url('./header.css');
+/* @import url('./header.css');
 @import url('./vite-promo.css');
 @import url('./badges.css');
 @import url('./back-link.css');
-@import url('./footer.css');
+@import url('./footer.css'); */
+
+.timer {
+  display: flex;
+  column-gap: 20px;
+  max-width: max-content;
+  margin-right: auto;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 60px;
+  padding-bottom: 15px;
+  text-align: center;
+}
+.value {
+  font-size: 48px;
+  color: rgb(46, 178, 72);
+}
+
+.label {
+  color: rgb(50, 101, 50);
+}
+.field::before {
+  content: attr(data-title);
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  font-size: 14px;
+}
+
+/* ; */
+.field:not(:last-child)::after {
+  content: ':';
+  position: absolute;
+  right: 0;
+  transform: translateX(calc(100% + 5px));
+  font-size: 40px;
+  color: rgb(19, 117, 19);
+}
